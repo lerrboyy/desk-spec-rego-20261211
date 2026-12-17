@@ -53,6 +53,20 @@ work itself goes to the desk, never into the entry.
 - Prizes: $250 in USDC over 50 places, $50 for first.
 - Entry fee: none.
 
+## How a leaf earns its points
+
+Leaves are credited in receipt order across the whole campaign: the
+first submission the desk's check accepts for a leaf takes the credit,
+and a credited leaf lands in the campaign repository, becoming part
+of the head every later submission builds on. A submission built on a
+head that has since changed its files is turned away as `stale_base`
+before any check, so each leaf is built on the latest head. Hidden
+cases arrive in waves; a leaf whose wave is not yet posted cannot be
+credited until its cases post, and a leaf whose parents have not
+landed is refused `out_of_scope`. Refused checks score nothing and
+count against the account's check allowance, so a leaf is verified
+locally against the campaign's public examples before it is sent.
+
 ## Licence
 
 MIT — see `LICENSE`.
